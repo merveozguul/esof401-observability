@@ -1,0 +1,18 @@
+groups:
+  - name: esof401-alerts
+    rules:
+      - alert: AppDown
+        expr: up{job="esof401-app"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "The application is not reachable by Prometheus"
+
+      - alert: HighServerErrorRate
+        expr: sum(rate(http_requests_total{status=~"5.."}[1m])) > 0.1
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "More than 0.1 HTTP 5xx responses per second"

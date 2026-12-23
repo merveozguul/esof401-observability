@@ -1,0 +1,12 @@
+global:
+  scrape_interval: 5s        # how often Prometheus pulls metrics (short for demo purposes)
+  evaluation_interval: 5s    # how often alert rules are checked
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: esof401-app
+    metrics_path: /metrics   # endpoint exposed by the Flask app
+    static_configs:
+      - targets: ["app:5000"]   # "app" is the service name in docker-compose.yml
